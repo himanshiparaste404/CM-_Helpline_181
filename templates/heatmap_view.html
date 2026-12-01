@@ -1,0 +1,48 @@
+{% extends "index.html" %}
+
+{% block title %}Geospatial Heatmap · CM Helpline 181{% endblock %}
+
+{% block content %}
+<style>
+    html.dark .leaflet-tile-pane {
+        filter: invert(92%) hue-rotate(180deg) brightness(92%) contrast(92%);
+    }
+</style>
+<main class="mx-auto max-w-7xl px-6 py-6 space-y-5">
+    <section class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white/85 px-6 py-4 shadow-sm backdrop-blur-xl dark:border-slate-800/90 dark:bg-slate-900/55 dark:shadow-none">
+        <div>
+            <div class="flex items-center gap-2.5">
+                <span class="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:border-rose-500/35 dark:bg-rose-500/15 dark:text-rose-300">
+                    Hotspot Telemetry
+                </span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Bhopal District · Lat 23.2599, Lon 77.4126</span>
+            </div>
+            <h1 class="mt-1.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white">Geospatial Complaint Density Heatmap</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                Real-time spatial clustering highlighting elevated grievance density in Ward 14.
+            </p>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 dark:border-slate-800 dark:bg-slate-950/70">
+                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Primary Hotspot</span>
+                <span class="font-semibold text-rose-600 dark:text-rose-300">Ward 14 (Water Dept)</span>
+            </div>
+            <a
+                href="/dashboard"
+                class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 font-semibold text-slate-700 shadow-sm transition hover:border-sky-400 hover:text-sky-600 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-200 dark:shadow-none dark:hover:border-sky-500/50 dark:hover:text-white"
+            >
+                ← Back to Inbox
+            </a>
+        </div>
+    </section>
+
+    <section class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/85 p-2 shadow-sm backdrop-blur-xl dark:border-slate-800/90 dark:bg-slate-900/60 dark:shadow-2xl">
+        <div class="min-h-[640px] w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800/80">
+            {{ map_html|safe }}
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}{% endblock %}

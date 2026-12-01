@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}CM Helpline 181 · Root-Cause Intelligence{% endblock %}</title>
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-[#060911] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-sky-500/30 selection:text-sky-700 dark:selection:text-sky-200">
+    <!-- Ambient Background Glow -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+        <div class="absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-blue-400/15 dark:bg-blue-600/15 blur-3xl"></div>
+        <div class="absolute top-1/3 right-1/5 h-80 w-80 rounded-full bg-cyan-400/15 dark:bg-cyan-500/10 blur-3xl"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/80 dark:border-slate-800/80 dark:bg-slate-950/75 backdrop-blur-xl transition-colors duration-200">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
+            <div class="flex items-center gap-3.5">
+                <div class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 shadow-[0_4px_16px_rgba(37,99,235,0.35)] dark:shadow-[0_0_20px_rgba(56,189,248,0.55)]">
+                    <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-base font-bold tracking-tight text-slate-900 dark:text-white">CM Helpline 181</span>
+                        <span class="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300">
+                            Enterprise AI
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Root-Cause Intelligence Console</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-800/90 dark:bg-slate-900/70">
+                <a
+                    href="/dashboard"
+                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {% if request.path == '/dashboard' %}bg-white text-sky-600 shadow-sm border border-slate-200 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/30 dark:shadow-none{% else %}text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60{% endif %}"
+                >
+                    Dashboard
+                </a>
+                <a
+                    href="/heatmap"
+                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {% if request.path == '/heatmap' %}bg-white text-sky-600 shadow-sm border border-slate-200 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/30 dark:shadow-none{% else %}text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60{% endif %}"
+                >
+                    Heatmap
+                </a>
+                <a
+                    href="/reports"
+                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {% if request.path == '/reports' %}bg-white text-sky-600 shadow-sm border border-slate-200 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/30 dark:shadow-none{% else %}text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60{% endif %}"
+                >
+                    Alerts &amp; Reports
+                </a>
+                <a
+                    href="/citizen"
+                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60"
+                >
+                    Citizen Portal
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <span class="hidden md:inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
+                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+                    Supabase Connected
+                </span>
+
+                <button
+                    id="theme-toggle"
+                    type="button"
+                    aria-label="Toggle Light/Dark Mode"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white/85 text-slate-700 shadow-sm backdrop-blur-md transition hover:border-sky-400 hover:text-sky-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-sky-500/50 dark:hover:text-sky-300"
+                >
+                    <!-- Sun Icon (shown in dark mode) -->
+                    <svg class="hidden h-4 w-4 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Moon Icon (shown in light mode) -->
+                    <svg class="block h-4 w-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    {% block content %}
+    <main class="mx-auto max-w-7xl px-6 py-6 space-y-6">
+        <!-- KPI Section -->
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="group rounded-2xl border border-slate-200/90 bg-white/80 p-5 shadow-sm backdrop-blur-xl transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md dark:border-slate-800/90 dark:bg-slate-900/50 dark:shadow-none dark:hover:border-sky-500/40 dark:hover:shadow-[0_12px_30px_rgba(14,165,233,0.12)]">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Complaints</span>
+                    <span class="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">Live</span>
+                </div>
+                <div class="mt-2.5 flex items-baseline justify-between">
+                    <span class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">{{ kpis.total }}</span>
+                    <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">+12% vs last wk</span>
+                </div>
+            </div>
+
+            <div class="group rounded-2xl border border-slate-200/90 bg-white/80 p-5 shadow-sm backdrop-blur-xl transition duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md dark:border-slate-800/90 dark:bg-slate-900/50 dark:shadow-none dark:hover:border-amber-500/40 dark:hover:shadow-[0_12px_30px_rgba(245,158,11,0.10)]">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Open Complaints</span>
+                    <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">Active Queue</span>
+                </div>
+                <div class="mt-2.5 flex items-baseline justify-between">
+                    <span class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">{{ kpis.open }}</span>
+                    <span class="text-xs font-medium text-amber-600 dark:text-amber-300">Requires triage</span>
+                </div>
+            </div>
+
+            <div class="group rounded-2xl border border-slate-200/90 bg-white/80 p-5 shadow-sm backdrop-blur-xl transition duration-200 hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-md dark:border-slate-800/90 dark:bg-slate-900/50 dark:shadow-none dark:hover:border-rose-500/40 dark:hover:shadow-[0_12px_30px_rgba(244,63,94,0.12)]">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Detected Clusters</span>
+                    <span class="rounded-md bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">Hotspots</span>
+                </div>
+                <div class="mt-2.5 flex items-baseline justify-between">
+                    <span class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">{{ kpis.clusters }}</span>
+                    <span class="text-xs font-medium text-rose-600 dark:text-rose-400">High-density signal</span>
+                </div>
+            </div>
+        </section>
+
+        {% if predictive_alert %}
+        <!-- Predictive Early Warning Banner -->
+        <section class="relative overflow-hidden rounded-2xl border border-orange-300/90 bg-gradient-to-r from-orange-50/95 via-amber-50/90 to-rose-50/90 px-5 py-4 shadow-sm backdrop-blur-xl dark:border-orange-500/50 dark:bg-orange-500/10 dark:from-orange-500/15 dark:via-red-500/10 dark:to-rose-500/10 dark:shadow-[0_0_28px_rgba(249,115,22,0.14)]">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3.5">
+                    <span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-red-300 bg-red-100/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-red-700 dark:border-orange-400/40 dark:bg-red-500/20 dark:text-orange-300">
+                        <svg class="h-2.5 w-2.5 animate-pulse text-red-600 dark:text-orange-400" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                            <circle cx="6" cy="6" r="5" />
+                        </svg>
+                        Live
+                    </span>
+                    <p class="text-xs sm:text-sm font-medium leading-relaxed text-slate-800 dark:text-orange-100">
+                        <span class="font-bold text-red-700 dark:text-orange-300">⚠️ PREDICTIVE ALERT:</span>
+                        {{ predictive_alert.probability }}% probability of {{ predictive_alert.issue }} in {{ predictive_alert.ward }} within {{ predictive_alert.timeframe }}. Trigger: {{ predictive_alert.trigger }}.
+                    </p>
+                </div>
+
+                <button
+                    id="preemptive-dispatch-btn"
+                    type="button"
+                    class="shrink-0 rounded-xl border border-orange-500/40 bg-gradient-to-r from-orange-600 to-red-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-orange-500/20 transition hover:brightness-110 active:scale-[0.99] dark:border-orange-400/50 dark:shadow-[0_0_18px_rgba(249,115,22,0.35)]"
+                >
+                    Pre-emptively Dispatch Crew
+                </button>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Main 2-Column Layout -->
+        <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <!-- Left Column: Ticket Inbox -->
+            <div class="lg:col-span-7 xl:col-span-8">
+                <div class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/85 shadow-sm backdrop-blur-xl dark:border-slate-800/90 dark:bg-slate-900/55 dark:shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-4 dark:border-slate-800/80">
+                        <div>
+                            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Ticket Inbox</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Real-time citizen grievances synced from Supabase</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="filter-district" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-sky-500 focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-slate-200">
+                                <option value="All">All Districts</option>
+                            </select>
+                            <select id="filter-department" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-sky-500 focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-slate-200">
+                                <option value="All">All Departments</option>
+                            </select>
+                            <span id="visible-count" class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                {{ complaints|length }} items
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="ticket-list" class="divide-y divide-slate-200/80 dark:divide-slate-800/70 max-h-[620px] overflow-y-auto">
+                        {% for complaint in complaints %}
+                        {% set status_lower = (complaint.status or 'Pending')|string|lower %}
+                        <div
+                            class="ticket-row group flex flex-col gap-2 px-5 py-3.5 transition-colors duration-150 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 sm:flex-row sm:items-center sm:justify-between"
+                            data-ticket-id="{{ complaint.complaint_id }}"
+                            data-district="{{ complaint.district }}"
+                            data-department="{{ complaint.department }}"
+                        >
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono text-xs font-semibold text-sky-600 dark:text-sky-400">{{ complaint.complaint_id }}</span>
+                                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">{{ complaint.department }}</span>
+                                    <span class="text-xs text-slate-400 dark:text-slate-500">•</span>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">{{ complaint.location }}, {{ complaint.district }}</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-snug group-hover:text-slate-900 dark:text-slate-300 dark:group-hover:text-white transition-colors">
+                                    {{ complaint.complaint_text }}
+                                </p>
+                                <p class="officer-reply-note {% if not complaint.reply %}hidden{% endif %} rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1 text-xs text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                                    {% if complaint.reply %}Officer Note: {{ complaint.reply }}{% endif %}
+                                </p>
+                            </div>
+
+                            <div class="flex shrink-0 items-center gap-2.5 sm:flex-col sm:items-end sm:gap-1.5">
+                                <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500">{{ complaint.date }}</span>
+                                <div class="flex items-center gap-2">
+                                    {% if status_lower == 'open' %}
+                                        <span class="status-pill inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300">
+                                            {{ complaint.status }}
+                                        </span>
+                                    {% elif status_lower == 'in progress' %}
+                                        <span class="status-pill inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300">
+                                            {{ complaint.status }}
+                                        </span>
+                                    {% elif status_lower == 'resolved' %}
+                                        <span class="status-pill inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                                            {{ complaint.status }}
+                                        </span>
+                                    {% else %}
+                                        <span class="status-pill inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
+                                            {{ complaint.status }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if status_lower in ['pending', 'open'] %}
+                                        <button
+                                            type="button"
+                                            class="reply-resolve-btn rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-700 transition hover:bg-sky-100 dark:border-sky-500/35 dark:bg-sky-500/15 dark:text-sky-300 dark:hover:bg-sky-500/25"
+                                            data-ticket-id="{{ complaint.complaint_id }}"
+                                        >
+                                            Reply &amp; Resolve
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="px-5 py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+                            No complaints found in Supabase.
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: AI Root-Cause Engine -->
+            <div class="lg:col-span-5 xl:col-span-4">
+                <div class="rounded-2xl border border-indigo-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-indigo-500/30 dark:bg-slate-900/65 dark:shadow-xl space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+                                Neural Engine v2.4
+                            </span>
+                            <h2 class="mt-2 text-base font-bold text-slate-900 dark:text-white">AI Root-Cause Engine</h2>
+                            <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                Semantic vectorization and density-based spatial clustering over live tickets.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+                            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Embeddings</div>
+                            <div class="mt-1 font-mono font-semibold text-sky-600 dark:text-sky-300">MiniLM-L12-v2</div>
+                        </div>
+                        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+                            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Clustering</div>
+                            <div class="mt-1 font-mono font-semibold text-indigo-600 dark:text-indigo-300">HDBSCAN Spatial</div>
+                        </div>
+                    </div>
+
+                    <button
+                        id="analyze-btn"
+                        type="button"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 dark:shadow-[0_0_20px_rgba(59,130,246,0.35)] transition duration-200 hover:brightness-110 hover:shadow-lg dark:hover:shadow-[0_0_28px_rgba(56,189,248,0.55)] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                        </svg>
+                        <span>Generate Root-Cause Intelligence</span>
+                    </button>
+
+                    <!-- Processing Animation -->
+                    <div id="ai-processing" class="hidden rounded-xl border border-slate-800 bg-slate-900 dark:border-sky-500/30 dark:bg-slate-950/90 p-3.5 font-mono text-xs space-y-2.5">
+                        <div class="flex items-center justify-between text-sky-300">
+                            <span id="ai-status-text">Initializing neural pathways...</span>
+                            <span id="ai-progress-pct">0%</span>
+                        </div>
+                        <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                            <div id="ai-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 transition-all duration-300"></div>
+                        </div>
+                        <div id="ai-terminal-log" class="space-y-1 text-[11px] text-slate-400"></div>
+                    </div>
+
+                    <!-- Ward 14 Pipeline Burst Result -->
+                    <div id="ai-result" class="hidden space-y-3 rounded-xl border border-rose-200 bg-rose-50/75 p-4 shadow-sm dark:border-rose-500/40 dark:bg-gradient-to-br dark:from-rose-950/45 dark:via-slate-900/80 dark:to-slate-950/90 dark:shadow-[0_0_24px_rgba(244,63,94,0.14)]">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:border-rose-500/35 dark:bg-rose-500/15 dark:text-rose-300">
+                                High-Confidence Cluster • 96.4%
+                            </span>
+                            <span class="text-[11px] font-medium text-rose-700 dark:text-rose-300">Bhopal · Water</span>
+                        </div>
+
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Ward 14 Pipeline Burst</h3>
+
+                        <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                            <div class="rounded-lg border border-rose-200/70 bg-white/90 p-2.5 dark:border-slate-800/80 dark:bg-slate-950/60">
+                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Summary</span>
+                                Detected 10 highly similar complaints in Ward 14 reporting severe waterlogging and supply failure.
+                            </div>
+                            <div class="rounded-lg border border-rose-200/70 bg-white/90 p-2.5 dark:border-slate-800/80 dark:bg-slate-950/60">
+                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Root Cause</span>
+                                Main distribution pipeline burst near Ward 14 intersection.
+                            </div>
+                            <div class="rounded-lg border border-rose-200/70 bg-white/90 p-2.5 dark:border-slate-800/80 dark:bg-slate-950/60">
+                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Recommended Action</span>
+                                Dispatch emergency hydraulic repair crew to Ward 14 immediately.
+                            </div>
+                        </div>
+
+                        <button
+                            id="dispatch-btn"
+                            type="button"
+                            class="w-full rounded-xl border border-rose-500/30 bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-500 dark:border-rose-400/40 dark:bg-rose-600/90 dark:shadow-lg dark:shadow-rose-950/40"
+                        >
+                            Auto-Dispatch Repair Crew
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Officer Reply & Resolve Modal -->
+    <div id="resolve-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Reply &amp; Resolve Ticket</h3>
+                    <p id="resolve-ticket-label" class="font-mono text-xs text-sky-600 dark:text-sky-400"></p>
+                </div>
+                <button
+                    id="resolve-close-btn"
+                    type="button"
+                    class="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div class="mt-4 space-y-3">
+                <label for="resolve-note" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Officer Resolution Note
+                </label>
+                <textarea
+                    id="resolve-note"
+                    rows="3"
+                    placeholder="Enter field action taken or resolution reply for the citizen..."
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                ></textarea>
+                <p id="resolve-error" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+            </div>
+
+            <div class="mt-4 flex items-center justify-end gap-2">
+                <button
+                    id="resolve-cancel-btn"
+                    type="button"
+                    class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                >
+                    Cancel
+                </button>
+                <button
+                    id="resolve-submit-btn"
+                    type="button"
+                    class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-500 disabled:opacity-60"
+                >
+                    Confirm &amp; Resolve
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed bottom-24 right-6 z-50 translate-y-4 opacity-0 transition-all duration-300 rounded-xl border border-emerald-200 bg-white/95 px-4 py-3 text-xs font-medium text-emerald-700 shadow-xl backdrop-blur-xl dark:border-emerald-500/40 dark:bg-slate-900/95 dark:text-emerald-300">
+        Emergency repair crew dispatched to Bhopal Ward 14 (Work Order #WR-1409).
+    </div>
+    {% endblock %}
+
+    {% block scripts %}
+    <script>
+        (function () {
+            const rows = Array.from(document.querySelectorAll('.ticket-row'));
+            const districtSelect = document.getElementById('filter-district');
+            const departmentSelect = document.getElementById('filter-department');
+            const visibleCount = document.getElementById('visible-count');
+
+            const districts = [...new Set(rows.map(r => r.dataset.district).filter(Boolean))].sort();
+            const departments = [...new Set(rows.map(r => r.dataset.department).filter(Boolean))].sort();
+
+            districts.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = d;
+                districtSelect.appendChild(opt);
+            });
+
+            departments.forEach(dept => {
+                const opt = document.createElement('option');
+                opt.value = dept;
+                opt.textContent = dept;
+                departmentSelect.appendChild(opt);
+            });
+
+            function applyFilters() {
+                const selectedDistrict = districtSelect.value;
+                const selectedDept = departmentSelect.value;
+                let shown = 0;
+
+                rows.forEach(row => {
+                    const matchDistrict = selectedDistrict === 'All' || row.dataset.district === selectedDistrict;
+                    const matchDept = selectedDept === 'All' || row.dataset.department === selectedDept;
+                    const visible = matchDistrict && matchDept;
+                    row.classList.toggle('hidden', !visible);
+                    if (visible) shown += 1;
+                });
+
+                visibleCount.textContent = `${shown} items`;
+            }
+
+            districtSelect.addEventListener('change', applyFilters);
+            departmentSelect.addEventListener('change', applyFilters);
+
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const processingBox = document.getElementById('ai-processing');
+            const statusText = document.getElementById('ai-status-text');
+            const progressPct = document.getElementById('ai-progress-pct');
+            const progressBar = document.getElementById('ai-progress-bar');
+            const terminalLog = document.getElementById('ai-terminal-log');
+            const resultCard = document.getElementById('ai-result');
+
+            const steps = [
+                { pct: 25, text: 'Initializing neural pathways...', log: '> Connected to Supabase vector stream' },
+                { pct: 55, text: 'Vectorizing complaints...', log: '> Generated 384-dim embeddings' },
+                { pct: 85, text: 'Running density-based clustering...', log: '> HDBSCAN hotspot detected in Bhopal / Water' },
+                { pct: 100, text: 'Root-cause synthesis complete.', log: '> Cluster confidence: 96.4%' },
+            ];
+
+            analyzeBtn.addEventListener('click', () => {
+                analyzeBtn.disabled = true;
+                resultCard.classList.add('hidden');
+                processingBox.classList.remove('hidden');
+                terminalLog.innerHTML = '';
+                progressBar.style.width = '0%';
+                progressPct.textContent = '0%';
+
+                steps.forEach((step, idx) => {
+                    setTimeout(() => {
+                        statusText.textContent = step.text;
+                        progressPct.textContent = `${step.pct}%`;
+                        progressBar.style.width = `${step.pct}%`;
+                        const line = document.createElement('div');
+                        line.textContent = step.log;
+                        terminalLog.appendChild(line);
+
+                        if (idx === steps.length - 1) {
+                            setTimeout(() => {
+                                processingBox.classList.add('hidden');
+                                resultCard.classList.remove('hidden');
+                                analyzeBtn.disabled = false;
+                            }, 350);
+                        }
+                    }, (idx + 1) * 550);
+                });
+            });
+
+            const dispatchBtn = document.getElementById('dispatch-btn');
+            const preemptiveBtn = document.getElementById('preemptive-dispatch-btn');
+            const toast = document.getElementById('toast');
+
+            function showToast(message) {
+                if (message) {
+                    toast.textContent = message;
+                }
+                toast.classList.remove('translate-y-4', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-4', 'opacity-0');
+                }, 3500);
+            }
+
+            if (dispatchBtn) {
+                dispatchBtn.addEventListener('click', () => {
+                    dispatchBtn.textContent = 'Crew Dispatched ✓';
+                    dispatchBtn.disabled = true;
+                    showToast('Emergency repair crew dispatched to Bhopal Ward 14 (Work Order #WR-1409).');
+                });
+            }
+
+            if (preemptiveBtn) {
+                preemptiveBtn.addEventListener('click', () => {
+                    preemptiveBtn.textContent = 'Crew Pre-emptively Dispatched ✓';
+                    preemptiveBtn.disabled = true;
+                    showToast('Pre-emptive repair crew dispatched to Bhopal Ward 14 (Work Order #WR-1409).');
+                });
+            }
+
+            // Officer Reply & Resolve Modal Logic
+            const resolveModal = document.getElementById('resolve-modal');
+            const resolveTicketLabel = document.getElementById('resolve-ticket-label');
+            const resolveNoteInput = document.getElementById('resolve-note');
+            const resolveError = document.getElementById('resolve-error');
+            const resolveCloseBtn = document.getElementById('resolve-close-btn');
+            const resolveCancelBtn = document.getElementById('resolve-cancel-btn');
+            const resolveSubmitBtn = document.getElementById('resolve-submit-btn');
+            let activeRow = null;
+            let activeTicketId = null;
+            let activeReplyBtn = null;
+
+            function openResolveModal(row, ticketId, btn) {
+                activeRow = row;
+                activeTicketId = ticketId;
+                activeReplyBtn = btn;
+                resolveTicketLabel.textContent = ticketId;
+                resolveNoteInput.value = '';
+                resolveError.classList.add('hidden');
+                resolveModal.classList.remove('hidden');
+                resolveNoteInput.focus();
+            }
+
+            function closeResolveModal() {
+                resolveModal.classList.add('hidden');
+                activeRow = null;
+                activeTicketId = null;
+                activeReplyBtn = null;
+            }
+
+            document.querySelectorAll('.reply-resolve-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const row = btn.closest('.ticket-row');
+                    const ticketId = btn.dataset.ticketId;
+                    openResolveModal(row, ticketId, btn);
+                });
+            });
+
+            if (resolveCloseBtn) resolveCloseBtn.addEventListener('click', closeResolveModal);
+            if (resolveCancelBtn) resolveCancelBtn.addEventListener('click', closeResolveModal);
+
+            if (resolveSubmitBtn) {
+                resolveSubmitBtn.addEventListener('click', async () => {
+                    const note = resolveNoteInput.value.trim();
+                    if (!note) {
+                        resolveError.textContent = 'Please enter a resolution note before submitting.';
+                        resolveError.classList.remove('hidden');
+                        return;
+                    }
+
+                    resolveSubmitBtn.disabled = true;
+                    resolveSubmitBtn.textContent = 'Resolving...';
+                    resolveError.classList.add('hidden');
+
+                    try {
+                        const res = await fetch(`/api/resolve/${encodeURIComponent(activeTicketId)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ reply_message: note }),
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data.success) {
+                            throw new Error(data.error || 'Failed to resolve ticket.');
+                        }
+
+                        if (activeRow) {
+                            const pill = activeRow.querySelector('.status-pill');
+                            if (pill) {
+                                pill.textContent = 'Resolved';
+                                pill.className = 'status-pill inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300';
+                            }
+                            const noteEl = activeRow.querySelector('.officer-reply-note');
+                            if (noteEl) {
+                                noteEl.textContent = `Officer Note: ${note}`;
+                                noteEl.classList.remove('hidden');
+                            }
+                        }
+                        if (activeReplyBtn) {
+                            activeReplyBtn.classList.add('hidden');
+                        }
+
+                        const resolvedId = activeTicketId;
+                        closeResolveModal();
+                        showToast("Resolution saved. Automated notification sent to the citizen's contact.");
+                    } catch (err) {
+                        resolveError.textContent = err.message || 'Unable to resolve ticket.';
+                        resolveError.classList.remove('hidden');
+                    } finally {
+                        resolveSubmitBtn.disabled = false;
+                        resolveSubmitBtn.textContent = 'Confirm & Resolve';
+                    }
+                });
+            }
+        })();
+    </script>
+    {% endblock %}
+
+    <!-- Floating AI Chatbot Widget -->
+    <div id="chat-panel" class="hidden fixed bottom-24 right-6 z-50 flex w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white/90 shadow-2xl backdrop-blur-xl dark:border-slate-700/80 dark:bg-slate-800/90">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-slate-200/80 bg-slate-50/80 px-4 py-3 dark:border-slate-700/80 dark:bg-slate-900/70">
+            <div class="flex items-center gap-2.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 text-white shadow-sm">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-slate-900 dark:text-white">RAG Grievance Assistant</span>
+                        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Live cluster &amp; ticket intelligence</p>
+                </div>
+            </div>
+            <button
+                id="chat-close"
+                type="button"
+                aria-label="Close Chat"
+                class="rounded-lg p-1 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 dark:hover:bg-slate-700/70 dark:hover:text-slate-200"
+            >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Scrollable Message Area -->
+        <div id="chat-messages" class="flex h-80 flex-col gap-3 overflow-y-auto p-4 text-xs">
+            <div class="max-w-[85%] self-start rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200">
+                Hello! Ask me for a <span class="font-semibold">summary</span> or about <span class="font-semibold">Water</span>, <span class="font-semibold">Bhopal</span>, or <span class="font-semibold">urgent</span> complaints.
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Input Area -->
+        <div class="sticky bottom-0 flex items-center gap-2 border-t border-slate-200/80 bg-white/95 p-3 dark:border-slate-700/80 dark:bg-slate-900/80">
+            <input
+                id="chat-input"
+                type="text"
+                placeholder="Ask AI about tickets..."
+                class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950/80 dark:text-slate-100 dark:placeholder-slate-500"
+            />
+            <button
+                id="chat-send"
+                type="button"
+                class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-110 active:scale-95"
+            >
+                Send
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Action Button (FAB) -->
+    <button
+        id="chat-fab"
+        type="button"
+        aria-label="Open AI Assistant"
+        class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 via-indigo-600 to-sky-500 text-white shadow-[0_0_24px_rgba(56,189,248,0.5)] transition duration-200 hover:scale-105 hover:shadow-[0_0_32px_rgba(56,189,248,0.75)] active:scale-95"
+    >
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+    </button>
+
+    <!-- Theme Persistence & Toggle -->
+    <script>
+        (function () {
+            const htmlEl = document.documentElement;
+            const toggleBtn = document.getElementById('theme-toggle');
+
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    htmlEl.classList.add('dark');
+                } else {
+                    htmlEl.classList.remove('dark');
+                }
+            }
+
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            applyTheme(savedTheme);
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+                    applyTheme(nextTheme);
+                    localStorage.setItem('theme', nextTheme);
+                });
+            }
+        })();
+
+        (function () {
+            const chatFab = document.getElementById('chat-fab');
+            const chatPanel = document.getElementById('chat-panel');
+            const chatClose = document.getElementById('chat-close');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const chatSend = document.getElementById('chat-send');
+
+            function scrollToBottom() {
+                chatMessages.scrollTo({ top: chatMessages.scrollHeight, behavior: 'smooth' });
+            }
+
+            function appendBubble(text, sender) {
+                const bubble = document.createElement('div');
+                bubble.textContent = text;
+                if (sender === 'user') {
+                    bubble.className = 'max-w-[85%] self-end rounded-2xl rounded-tr-sm bg-gradient-to-r from-blue-600 to-sky-500 px-3.5 py-2.5 text-white shadow-sm';
+                } else {
+                    bubble.className = 'max-w-[85%] self-start rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200';
+                }
+                chatMessages.appendChild(bubble);
+                scrollToBottom();
+                return bubble;
+            }
+
+            function toggleChat(forceOpen) {
+                const isHidden = chatPanel.classList.contains('hidden');
+                const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+                chatPanel.classList.toggle('hidden', !shouldOpen);
+                if (shouldOpen) {
+                    chatInput.focus();
+                    scrollToBottom();
+                }
+            }
+
+            async function sendMessage() {
+                const message = chatInput.value.trim();
+                if (!message) return;
+
+                appendBubble(message, 'user');
+                chatInput.value = '';
+                chatSend.disabled = true;
+
+                const typingBubble = document.createElement('div');
+                typingBubble.className = 'max-w-[85%] self-start rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-100 px-3.5 py-2.5 italic text-slate-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-400';
+                typingBubble.textContent = 'AI is thinking...';
+                chatMessages.appendChild(typingBubble);
+                scrollToBottom();
+
+                try {
+                    const response = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message }),
+                    });
+                    const data = await response.json();
+                    typingBubble.remove();
+                    appendBubble(data.reply || 'No response received.', 'bot');
+                } catch (err) {
+                    typingBubble.remove();
+                    appendBubble('Unable to reach AI assistant right now.', 'bot');
+                } finally {
+                    chatSend.disabled = false;
+                    chatInput.focus();
+                }
+            }
+
+            if (chatFab) chatFab.addEventListener('click', () => toggleChat());
+            if (chatClose) chatClose.addEventListener('click', () => toggleChat(false));
+            if (chatSend) chatSend.addEventListener('click', sendMessage);
+            if (chatInput) {
+                chatInput.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        sendMessage();
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

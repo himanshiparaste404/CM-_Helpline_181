@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Grievance Portal · CM Helpline 181</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-sky-50 via-white to-indigo-50 text-slate-800 font-sans antialiased">
+    <!-- Top Bar -->
+    <header class="border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+        <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-3.5 sm:px-6">
+            <div class="flex items-center gap-2.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-sm font-bold text-slate-900">CM Helpline 181</span>
+                    <p class="text-[11px] text-slate-500">Citizen Grievance Portal</p>
+                </div>
+            </div>
+
+            <a
+                href="/"
+                class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition hover:border-blue-300 hover:text-blue-600"
+            >
+                Officer Console →
+            </a>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+        <!-- Flashed Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mb-6 space-y-2.5">
+                    {% for category, message in messages %}
+                        {% if category == 'success' %}
+                            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/90 p-4 text-sm text-emerald-800 shadow-sm">
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">✓</span>
+                                    <div>
+                                        <p class="font-semibold">Grievance Submitted</p>
+                                        <p class="mt-0.5 text-xs text-emerald-700">{{ message }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="rounded-2xl border border-rose-200 bg-rose-50/90 p-4 text-xs font-medium text-rose-700 shadow-sm">
+                                {{ message }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Friendly Submission Card -->
+        <section class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-lg shadow-slate-200/50 sm:p-8">
+            <div class="mb-6">
+                <span class="inline-block rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-700">
+                    24/7 Public Redressal
+                </span>
+                <h1 class="mt-2.5 text-2xl font-bold tracking-tight text-slate-900">
+                    Register a Civic Complaint
+                </h1>
+                <p class="mt-1 text-sm text-slate-500">
+                    Submit your issue below. Our AI triage engine routes urgent clusters directly to municipal response teams.
+                </p>
+            </div>
+
+            <form method="POST" action="/citizen" class="space-y-5">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="district" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                            District
+                        </label>
+                        <select
+                            id="district"
+                            name="district"
+                            required
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        >
+                            <option value="" disabled selected>Select your district</option>
+                            <option value="Bhopal">Bhopal</option>
+                            <option value="Indore">Indore</option>
+                            <option value="Jabalpur">Jabalpur</option>
+                            <option value="Gwalior">Gwalior</option>
+                            <option value="Ujjain">Ujjain</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="department" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                            Department
+                        </label>
+                        <select
+                            id="department"
+                            name="department"
+                            required
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        >
+                            <option value="" disabled selected>Select department</option>
+                            <option value="Water">Water</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Roads">Roads</option>
+                            <option value="Sanitation">Sanitation</option>
+                            <option value="Public Health">Public Health</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="location" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                            Ward / Locality
+                        </label>
+                        <input
+                            id="location"
+                            name="location"
+                            type="text"
+                            placeholder="e.g., Ward 14, MP Nagar, Arera Colony"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        />
+                    </div>
+
+                    <div>
+                        <label for="contact_info" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                            Email or Phone Number
+                        </label>
+                        <input
+                            id="contact_info"
+                            name="contact_info"
+                            type="text"
+                            required
+                            placeholder="e.g., citizen@email.com or +91 9876543210"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="description" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                        Complaint Description
+                    </label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        required
+                        placeholder="Describe the issue clearly (e.g., burst water pipeline causing waterlogging near main road)..."
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    ></textarea>
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 active:scale-[0.99]"
+                >
+                    Submit Grievance
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
